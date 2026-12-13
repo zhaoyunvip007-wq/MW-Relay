@@ -19,10 +19,11 @@ cat > "$dest/Contents/Info.plist" <<'PLIST'
 <key>CFBundleExecutable</key><string>MW-Relay</string>
 <key>CFBundleName</key><string>MW Relay</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.2.0</string>
+<key>CFBundleShortVersionString</key><string>0.5.0</string>
 <key>LSUIElement</key><true/>
 </dict></plist>
 PLIST
+xattr -d com.apple.FinderInfo "$dest" 2>/dev/null || true
 codesign --force --sign - "$dest"
 defaults write local.mwrelay.desktop share -string "$share"
 plist="$HOME/Library/LaunchAgents/local.mwrelay.login.plist"

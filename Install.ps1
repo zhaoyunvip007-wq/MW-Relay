@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory=$true)][string]$ShareRoot,[string]$Destination="$env:LOCALAPPDATA\MW-Relay",[switch]$NoLaunch)
+param([Parameter(Mandatory=$true)][string]$ShareRoot,[string]$Destination="$env:LOCALAPPDATA\MW-Relay",[switch]$NoLaunch)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path -LiteralPath $ShareRoot).Path
 $folder=Join-Path $root '.clipbridge'
