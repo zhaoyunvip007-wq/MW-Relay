@@ -5,7 +5,10 @@ app.setActivationPolicy(.accessory)
 if NSRunningApplication.runningApplications(withBundleIdentifier:"local.mwrelay.desktop").count > 1 {exit(0)}
 let fm=FileManager.default
 let share = UserDefaults.standard.string(forKey:"share") ?? "smb://localhost/Exchange"
-guard let server=URL(string:share),server.scheme=="smb",!server.lastPathComponent.isEmpty else{exit(1)}
+let server: URL = {
+ guard let server=URL(string:share),server.scheme=="smb",!server.lastPathComponent.isEmpty else{exit(1)}
+ return server
+}()
 let root=URL(fileURLWithPath:"/Volumes",isDirectory:true).appendingPathComponent(server.lastPathComponent).appendingPathComponent(".clipbridge")
 let item=NSStatusBar.system.statusItem(withLength:NSStatusItem.variableLength)
 var key:EventHotKeyRef?
